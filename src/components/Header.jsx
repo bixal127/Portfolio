@@ -1,296 +1,141 @@
-import React, { useState, useEffect, useRef } from 'react'
-import { HiMenu, HiX } from 'react-icons/hi'
-import { motion, AnimatePresence } from 'framer-motion'
+import { useEffect, useState } from 'react'
+import { HiMenuAlt3, HiX } from 'react-icons/hi'
+import { navLinks, profile } from '../data/profile'
 
-const NAV = [
-  { id: 'home', label: 'Home' },
-  { id: 'about', label: 'About' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'resume', label: 'Resume' },
-  { id: 'contact', label: 'Contact' }
-]
-
-// Enhanced animation variants
-const menuVariants = {
-  closed: {
-    opacity: 0,
-    height: 0,
-    transition: {
-      duration: 0.3,
-      ease: [0.4, 0, 0.2, 1],
-      when: "afterChildren",
-      staggerChildren: 0.05,
-      staggerDirection: -1
-    }
-  },
-  open: {
-    opacity: 1,
-    height: "auto",
-    transition: {
-      duration: 0.4,
-      ease: [0.4, 0, 0.2, 1],
-      when: "beforeChildren",
-      staggerChildren: 0.08,
-      delayChildren: 0.1
-    }
-  }
-}
-
-const menuItemVariants = {
-  closed: {
-    opacity: 0,
-    x: -30,
-    transition: {
-      duration: 0.3,
-      ease: [0.4, 0, 0.2, 1]
-    }
-  },
-  open: {
-    opacity: 1,
-    x: 0,
-    transition: {
-      duration: 0.4,
-      ease: [0.4, 0, 0.2, 1]
-    }
-  }
-}
-
-const backdropVariants = {
-  closed: {
-    opacity: 0,
-    transition: {
-      duration: 0.3,
-      ease: [0.4, 0, 0.2, 1]
-    }
-  },
-  open: {
-    opacity: 1,
-    transition: {
-      duration: 0.3,
-      ease: [0.4, 0, 0.2, 1]
-    }
-  }
-}
-
-export default function Header({ onSectionChange, activeSection }) {
-  const [open, setOpen] = useState(false)
-  const [isTransitioning, setIsTransitioning] = useState(false)
-  const headerRef = useRef(null)
-
-  // Close mobile menu when window is resized to desktop
+function useActiveSection(ids) {
+  const [active, setActive] = useState('')
   useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth >= 768) {
-        setOpen(false)
-      }
-    }
-    
-    window.addEventListener('resize', handleResize)
-    return () => window.removeEventListener('resize', handleResize)
+    const sections = ids.map((id) => document.getElementById(id)).filter(Boolean)
+    if (!('IntersectionObserver' in window) || sections.length === 0) return undefined
+    // A section counts as "current" while it crosses a thin band 35% down the viewport.
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActive(entry.target.id)
+        })
+      },
+      { rootMargin: '-35% 0px -60% 0px' }
+    )
+    sections.forEach((s) => observer.observe(s))
+    return () => observer.disconnect()
+  }, [ids])
+  return active
+}
+
+const SECTION_IDS = ['home', ...navLinks.map((l) => l.id)]
+
+export default function Header() {
+  const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  const active = useActiveSection(SECTION_IDS)
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  // Close menu when clicking outside
+  // Close the mobile menu on Escape or when the screen grows to desktop width.
   useEffect(() => {
-    const handleClickOutside = (event) => {
-      if (headerRef.current && !headerRef.current.contains(event.target) && open) {
-        setOpen(false)
-      }
+    if (!open) return undefined
+    const onKey = (e) => e.key === 'Escape' && setOpen(false)
+    const onResize = () => window.innerWidth >= 768 && setOpen(false)
+    window.addEventListener('keydown', onKey)
+    window.addEventListener('resize', onResize)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      window.removeEventListener('resize', onResize)
     }
-
-    document.addEventListener('mousedown', handleClickOutside)
-    return () => document.removeEventListener('mousedown', handleClickOutside)
   }, [open])
 
-  const handleNavClick = (sectionId) => {
-    // Prevent multiple rapid clicks during transition
-    if (isTransitioning) return
-
-    setIsTransitioning(true)
-    
-    // Close mobile menu with smooth animation
-    if (open) {
-      setOpen(false)
-      // Wait for menu close animation before changing section
-      setTimeout(() => {
-        onSectionChange(sectionId)
-        setIsTransitioning(false)
-      }, 300)
-    } else {
-      onSectionChange(sectionId)
-      setIsTransitioning(false)
-    }
-  }
-
-  const toggleMenu = () => {
-    if (!isTransitioning) {
-      setOpen(!open)
-    }
-  }
+  const solid = scrolled || open
 
   return (
-    <>
-      <motion.header 
-        ref={headerRef}
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
-        transition={{ duration: 0.8, ease: [0.4, 0, 0.2, 1] }}
-        className="fixed w-full z-50 bg-darker/95 backdrop-blur-xl border-b border-gold/10"
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
+        open ? 'border-b border-line bg-paper' : solid ? 'border-b border-line/80 bg-paper/85 backdrop-blur-md' : 'border-b border-transparent'
+      }`}
+    >
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-white"
       >
-        <div className="container flex items-center justify-between py-4">
-          <motion.button 
-            onClick={() => handleNavClick('home')}
-            className="text-2xl font-bold text-gold hover:text-royal transition-colors cursor-pointer relative"
-            whileHover={{ 
-              scale: 1.05,
-              transition: { duration: 0.2, ease: "easeOut" }
-            }}
-            whileTap={{ 
-              scale: 0.95,
-              transition: { duration: 0.1, ease: "easeOut" }
-            }}
-            disabled={isTransitioning}
-          >
-            <span className="relative z-10">Bixal</span>
-            <motion.div
-              className="absolute inset-0 rounded-lg bg-gold/10 opacity-0"
-              whileHover={{ opacity: 1 }}
-              transition={{ duration: 0.2 }}
-            />
-          </motion.button>
+        Skip to content
+      </a>
+      <nav className="container-page flex h-[var(--nav-height)] items-center justify-between" aria-label="Main">
+        <a href="#home" className="group flex items-center gap-3" onClick={() => setOpen(false)}>
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-ink text-sm font-bold text-white transition-colors group-hover:bg-accent">
+            BL
+          </span>
+          <span className="text-[15px] font-bold tracking-tight text-ink">{profile.name}</span>
+        </a>
 
-          <nav className="hidden md:flex items-center gap-8">
-            {NAV.map((n, i) => (
-              <motion.button 
-                key={n.id}
-                onClick={() => handleNavClick(n.id)}
-                className={`relative hover:text-gold transition-all font-medium cursor-pointer px-3 py-2 rounded-lg ${
-                  activeSection === n.id ? 'text-gold' : 'text-light'
-                } ${isTransitioning ? 'pointer-events-none' : ''}`}
-                initial={{ opacity: 0, y: -20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ 
-                  delay: i * 0.1 + 0.3, 
-                  duration: 0.4,
-                  ease: [0.4, 0, 0.2, 1]
-                }}
-                whileHover={{ 
-                  y: -2,
-                  scale: 1.05,
-                  transition: { duration: 0.2, ease: "easeOut" }
-                }}
-                whileTap={{
-                  scale: 0.95,
-                  transition: { duration: 0.1, ease: "easeOut" }
-                }}
-                disabled={isTransitioning}
+        <ul className="hidden items-center gap-1 md:flex">
+          {navLinks.map((link) => (
+            <li key={link.id}>
+              <a
+                href={`#${link.id}`}
+                aria-current={active === link.id ? 'true' : undefined}
+                className={`relative rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+                  active === link.id ? 'text-ink' : 'text-muted hover:text-ink'
+                }`}
               >
-                {n.label}
-                <motion.div
-                  className="absolute -bottom-1 left-0 h-0.5 bg-gold"
-                  initial={{ width: 0 }}
-                  animate={{ width: activeSection === n.id ? '100%' : 0 }}
-                  whileHover={{ width: '100%' }}
-                  transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }}
+                {link.label}
+                <span
+                  className={`absolute inset-x-4 -bottom-0.5 h-0.5 rounded-full bg-accent transition-transform duration-300 ${
+                    active === link.id ? 'scale-x-100' : 'scale-x-0'
+                  }`}
                 />
-                <motion.div
-                  className="absolute inset-0 rounded-lg bg-gold/5 opacity-0"
-                  whileHover={{ opacity: 1 }}
-                  transition={{ duration: 0.2 }}
-                />
-              </motion.button>
-            ))}
-          </nav>
+              </a>
+            </li>
+          ))}
+        </ul>
 
-          <motion.button 
-            className="md:hidden p-2 text-gold hover:text-royal transition-all relative rounded-lg" 
-            onClick={toggleMenu} 
-            aria-label="Toggle menu"
-            whileHover={{ 
-              scale: 1.1,
-              transition: { duration: 0.2, ease: "easeOut" }
-            }}
-            whileTap={{ 
-              scale: 0.9,
-              transition: { duration: 0.1, ease: "easeOut" }
-            }}
-            disabled={isTransitioning}
-          >
-            <motion.div
-              animate={{ rotate: open ? 180 : 0 }}
-              transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }}
-            >
-              {open ? <HiX size={28} /> : <HiMenu size={28} />}
-            </motion.div>
-            <motion.div
-              className="absolute inset-0 rounded-lg bg-gold/10 opacity-0"
-              whileHover={{ opacity: 1 }}
-              transition={{ duration: 0.2 }}
-            />
-          </motion.button>
-        </div>
+        <a href="#contact" className="btn-primary hidden !py-2.5 md:inline-flex">
+          Get in touch
+        </a>
 
-        <AnimatePresence>
-          {open && (
-            <>
-              {/* Enhanced backdrop */}
-              <motion.div
-                initial="closed"
-                animate="open"
-                exit="closed"
-                variants={backdropVariants}
-                className="fixed inset-0 bg-navy/90 backdrop-blur-md"
+        <button
+          type="button"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface text-ink md:hidden"
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          onClick={() => setOpen((o) => !o)}
+        >
+          {open ? <HiX className="h-5 w-5" /> : <HiMenuAlt3 className="h-5 w-5" />}
+        </button>
+      </nav>
+
+      <div
+        id="mobile-menu"
+        className={`grid overflow-hidden transition-[grid-template-rows,visibility] duration-300 ease-out md:hidden ${
+          open ? 'visible grid-rows-[1fr]' : 'invisible grid-rows-[0fr]'
+        }`}
+      >
+        <ul className="container-page min-h-0 pb-5">
+          {navLinks.map((link) => (
+            <li key={link.id}>
+              <a
+                href={`#${link.id}`}
                 onClick={() => setOpen(false)}
-              />
-              
-              {/* Enhanced mobile menu */}
-              <motion.div 
-                initial="closed"
-                animate="open"
-                exit="closed"
-                variants={menuVariants}
-                className="md:hidden bg-darker/98 backdrop-blur-xl border-t border-gold/10 relative z-10 overflow-hidden"
+                aria-current={active === link.id ? 'true' : undefined}
+                className={`flex items-center justify-between border-b border-line py-3.5 text-base font-medium ${
+                  active === link.id ? 'text-accent' : 'text-ink'
+                }`}
               >
-                <div className="container py-6 flex flex-col gap-2">
-                  {NAV.map((n, i) => (
-                    <motion.button 
-                      key={n.id}
-                      variants={menuItemVariants}
-                      onClick={() => handleNavClick(n.id)}
-                      className={`block py-4 px-6 rounded-xl hover:text-gold hover:bg-gold/10 transition-all font-medium text-left cursor-pointer relative overflow-hidden ${
-                        activeSection === n.id ? 'text-gold bg-gold/10' : 'text-light'
-                      } ${isTransitioning ? 'pointer-events-none' : ''}`}
-                      whileHover={{ 
-                        x: 8, 
-                        scale: 1.02,
-                        transition: { duration: 0.2, ease: "easeOut" }
-                      }}
-                      whileTap={{ 
-                        scale: 0.98,
-                        transition: { duration: 0.1, ease: "easeOut" }
-                      }}
-                      disabled={isTransitioning}
-                    >
-                      <span className="relative z-10">{n.label}</span>
-                      {activeSection === n.id && (
-                        <motion.div
-                          className="absolute left-0 top-0 h-full w-1 bg-gold"
-                          layoutId="activeMobileIndicator"
-                          transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }}
-                        />
-                      )}
-                      <motion.div
-                        className="absolute inset-0 bg-gradient-to-r from-gold/5 to-royal/5 opacity-0"
-                        whileHover={{ opacity: 1 }}
-                        transition={{ duration: 0.2 }}
-                      />
-                    </motion.button>
-                  ))}
-                </div>
-              </motion.div>
-            </>
-          )}
-        </AnimatePresence>
-      </motion.header>
-    </>
+                {link.label}
+              </a>
+            </li>
+          ))}
+          <li className="pt-4">
+            <a href="#contact" onClick={() => setOpen(false)} className="btn-primary w-full">
+              Get in touch
+            </a>
+          </li>
+        </ul>
+      </div>
+    </header>
   )
 }

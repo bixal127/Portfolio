@@ -1,36 +1,31 @@
+/** Design tokens live in src/index.css (CSS variables); Tailwind exposes them as utility colours. */
 module.exports = {
   content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
     extend: {
       colors: {
-        navy: '#1A1A1A',      // Brownish black (primary background)
-        gold: '#F59E0B',      // Amber (brand color)
-        royal: '#06B6D4',     // Aqua (accent color)
-        light: '#FFFFFF',     // White (text)
-        dark: '#2D2D2D',      // Dark gray (mid tone)
-        darker: '#0F0F0F'     // Darker black (backgrounds)
+        paper: 'rgb(var(--paper) / <alpha-value>)',     // page background
+        surface: 'rgb(var(--surface) / <alpha-value>)', // cards
+        ink: 'rgb(var(--ink) / <alpha-value>)',         // headings
+        body: 'rgb(var(--body) / <alpha-value>)',       // paragraph text
+        muted: 'rgb(var(--muted) / <alpha-value>)',     // secondary text
+        line: 'rgb(var(--line) / <alpha-value>)',       // borders
+        accent: {
+          DEFAULT: 'rgb(var(--accent) / <alpha-value>)',
+          strong: 'rgb(var(--accent-strong) / <alpha-value>)',
+          soft: 'rgb(var(--accent-soft) / <alpha-value>)'
+        },
+        night: 'rgb(var(--night) / <alpha-value>)'      // dark footer
       },
       fontFamily: {
-        sans: ['Inter', 'sans-serif'],
+        sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif']
       },
-      animation: {
-        'fade-in': 'fadeIn 0.5s ease-in-out',
-        'slide-up': 'slideUp 0.6s ease-out',
-        'bounce-gentle': 'bounceGentle 2s ease-in-out infinite',
+      boxShadow: {
+        card: '0 1px 2px rgba(20, 23, 31, 0.04), 0 8px 24px -12px rgba(20, 23, 31, 0.10)',
+        lift: '0 2px 4px rgba(20, 23, 31, 0.05), 0 22px 44px -18px rgba(20, 23, 31, 0.22)'
       },
-      keyframes: {
-        fadeIn: {
-          '0%': { opacity: '0' },
-          '100%': { opacity: '1' },
-        },
-        slideUp: {
-          '0%': { transform: 'translateY(20px)', opacity: '0' },
-          '100%': { transform: 'translateY(0)', opacity: '1' },
-        },
-        bounceGentle: {
-          '0%, 100%': { transform: 'translateY(-5px)' },
-          '50%': { transform: 'translateY(0)' },
-        }
+      maxWidth: {
+        content: '72rem'
       }
     }
   },
