@@ -69,6 +69,11 @@ function ProjectCard({ project, index }) {
               </a>
             )}
           </div>
+          {project.demoLogin && (
+            <p className="mt-4 text-sm text-muted">
+              Demo login: <span className="font-medium text-ink">{project.demoLogin}</span>
+            </p>
+          )}
         </div>
       </div>
     </Reveal>
@@ -83,7 +88,7 @@ export default function Projects() {
           id="projects-title"
           eyebrow="Projects"
           title="Selected work"
-          intro="Two full-stack Java applications I designed and built, from the database schema to the user interface."
+          intro="Two full-stack Java applications, live on Vercel."
         />
         <div className="space-y-8 lg:space-y-10">
           {projects.map((project, i) => (

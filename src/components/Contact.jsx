@@ -61,7 +61,7 @@ export default function Contact() {
             id="contact-title"
             eyebrow="Contact"
             title="Let's talk."
-            intro="Have a question, an opportunity, or just want to say hello? Send me a message and I'll get back to you."
+            intro="Have a question or an opportunity? Send me a message."
           />
           <Reveal delay={80} className="space-y-3">
             {[

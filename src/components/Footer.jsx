@@ -13,10 +13,7 @@ export default function Footer() {
               <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-sm font-bold text-night">BL</span>
               <span className="font-bold tracking-tight text-white">{profile.name}</span>
             </a>
-            <p className="mt-4 text-sm leading-relaxed">
-              {profile.role}. BCA student at {profile.education.school}, building web applications with Java, Spring Boot
-              and React.
-            </p>
+            <p className="mt-4 text-sm leading-relaxed">{profile.role}.</p>
           </div>
 
           <nav aria-label="Footer">

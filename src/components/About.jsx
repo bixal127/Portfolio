@@ -14,19 +14,19 @@ const facts = [
     icon: HiOutlineCode,
     label: 'Focus',
     value: 'Full-stack web development',
-    detail: 'Java and Spring Boot on the backend, React on the frontend'
+    detail: 'Spring Boot backends, React frontends'
   },
   {
     icon: HiOutlineLightBulb,
     label: 'Interests',
-    value: 'Building web applications',
-    detail: 'and learning new technologies'
+    value: 'Learning new technologies',
+    detail: 'and shipping projects that are live'
   },
   {
     icon: HiOutlineLocationMarker,
     label: 'Based in',
     value: profile.location,
-    detail: 'Open to connecting online'
+    detail: 'Open to opportunities'
   }
 ]
 
@@ -35,16 +35,11 @@ export default function About() {
     <section id="about" className="section border-t border-line bg-surface" aria-labelledby="about-title">
       <div className="container-page grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
         <div>
-          <SectionHeading id="about-title" eyebrow="About me" title="A student developer who enjoys building things that work end to end." />
+          <SectionHeading id="about-title" eyebrow="About me" title="I build things that work end to end." />
           <Reveal className="space-y-5 text-base leading-relaxed text-body sm:text-lg" delay={80}>
             <p>
-              I&apos;m {profile.name}, a BCA student at {profile.education.school} ({profile.education.university}). I love
-              building web applications and learning new technologies.
-            </p>
-            <p>
               I like seeing a project through from the database to the screen: designing the data, writing the business
-              logic in Java and Spring Boot, securing it, and building an interface that is pleasant to use. My recent work
-              includes an event management system and an AI-assisted driving-exam preparation platform.
+              logic in Java and Spring Boot, securing it, and building an interface that is pleasant to use.
             </p>
           </Reveal>
         </div>

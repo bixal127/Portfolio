@@ -13,7 +13,6 @@ export default function Skills() {
           id="skills-title"
           eyebrow="Skills"
           title="Technologies I work with"
-          intro="The languages, frameworks and tools I've used to build my projects."
         />
         <div className="grid gap-5 md:grid-cols-3">
           {skillGroups.map((group, i) => {
