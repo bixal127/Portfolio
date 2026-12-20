@@ -56,20 +56,20 @@ export const projects = [
   {
     id: 'drivewise-ai',
     name: 'DriveWise AI',
-    tagline: 'Driving training & exam preparation system',
+    tagline: 'Driving theory practice & lesson tracking for driving schools',
     description:
-      'Manages courses, enrolments and lessons for a driving centre, with an AI study assistant that answers theory questions from the centre\'s own material and cites the page.',
+      'Helps learner drivers get ready for the driving licence theory test. Students ask an AI study assistant that answers only from their school\'s handbook and shows the page, take timed practice tests that reveal their weakest topic, and follow their driving lessons. Instructors and managers run courses, tests and lessons in the same app.',
     features: [
-      'AI study assistant (RAG) with page-level citations',
-      'Timed mock tests with scoring and topic-wise progress',
-      'Lesson scheduling with double-booking protection'
+      'AI study assistant (RAG) that cites the handbook page and refuses off-topic questions',
+      'Timed practice tests with instant marking and topic-by-topic progress',
+      'Lesson scheduling with double-booking protection and instructor feedback'
     ],
     tech: ['Java', 'Spring Boot', 'Spring Security', 'PostgreSQL', 'Thymeleaf', 'ONNX Runtime'],
     image: driveWiseImage,
-    imageAlt: 'DriveWise AI student dashboard showing courses, recent mock tests and topic strengths',
+    imageAlt: 'DriveWise AI home page explaining the product, with a sample AI assistant answer and a progress-by-topic chart',
     github: 'https://github.com/bixal127/DriveWiseAI',
     live: 'https://drive-wise-ai-brown.vercel.app',
-    demoLogin: 'Student / Student123'
+    demoLogin: 'one click on the home page, or Student / Student123'
   },
   {
     id: 'campus-events',
