@@ -1,7 +1,8 @@
 // All site content in one place. Everything here comes from the existing portfolio, the public GitHub
-// profile (github.com/bixal127) and the two project repositories — edit this file to update the site.
+// profile (github.com/bixal127) and the project repositories — edit this file to update the site.
 import campusEventsImage from '../assets/projects/campus-events.webp'
 import driveWiseImage from '../assets/projects/drivewise-ai.webp'
+import khataImage from '../assets/projects/khata.webp'
 
 export const profile = {
   name: 'Bishal Lamichhane',
@@ -88,5 +89,22 @@ export const projects = [
     github: 'https://github.com/bixal127/CollegeEventManagement-Project',
     live: 'https://campus-events-amber.vercel.app',
     demoLogin: 'User / User1234'
+  },
+  {
+    id: 'khata',
+    name: 'Khata',
+    tagline: 'Credit (udhaar) notebook for small shops',
+    description:
+      'Replaces the notebook a shop uses for credit. The shopkeeper records goods given on credit and payments received, on a phone at the counter, and always knows who owes what.',
+    features: [
+      'Entries are never edited or deleted: a mistake is fixed with a reversing entry',
+      'Balances are always calculated from the entries, and sending a form twice saves it once',
+      'PDF statements with Nepali names, and a private read-only link for each customer'
+    ],
+    tech: ['Java', 'Spring Boot', 'Spring Security', 'Spring Data JPA', 'PostgreSQL', 'Thymeleaf'],
+    image: khataImage,
+    imageAlt: 'Khata dashboard with the total owed to the shop, the money collected today and the customers who owe the most',
+    live: 'https://khata-teal-omega.vercel.app',
+    demoLogin: 'demo@example.com / demo1234'
   }
 ]
