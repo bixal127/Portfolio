@@ -104,6 +104,7 @@ export const projects = [
     tech: ['Java', 'Spring Boot', 'Spring Security', 'Spring Data JPA', 'PostgreSQL', 'Thymeleaf'],
     image: khataImage,
     imageAlt: 'Khata dashboard with the total owed to the shop, the money collected today and the customers who owe the most',
+    github: 'https://github.com/bixal127/Khata',
     live: 'https://khata-teal-omega.vercel.app',
     demoLogin: 'demo@example.com / demo1234'
   }
