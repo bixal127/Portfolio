@@ -108,7 +108,7 @@ export const projects = [
     image: driveWiseImage,
     imageAlt: 'DriveWise AI home page explaining the product, with a sample AI assistant answer and a progress-by-topic chart',
     github: 'https://github.com/bixal127/DriveWiseAI',
-    live: 'https://drive-wise-ai-brown.vercel.app',
+    live: 'https://drivewise-np.vercel.app',
     demoLogin: 'one click on the home page, or Student / Student123'
   },
   {
