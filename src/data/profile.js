@@ -1,5 +1,6 @@
 // All site content in one place. Everything here comes from the existing portfolio, the public GitHub
 // profile (github.com/bixal127) and the project repositories — edit this file to update the site.
+import burnNoteImage from '../assets/projects/burn-note.webp'
 import campusEventsImage from '../assets/projects/campus-events.webp'
 import driveWiseImage from '../assets/projects/drivewise-ai.webp'
 import khataImage from '../assets/projects/khata.webp'
@@ -55,6 +56,23 @@ export const skillGroups = [
 
 // Newest first: the first one is also shown as "Latest project" at the top of the page.
 export const projects = [
+  {
+    id: 'burn-note',
+    name: 'Burn Note',
+    tagline: 'One-time secret links for passwords, messages and files',
+    description:
+      'Send a secret through a link that stops working after it is opened. Everything is encrypted in the browser, so the server never sees the message or the key.',
+    features: [
+      'AES-256 encryption in the browser, with an optional password',
+      'View limits that hold even when several people open the link at once',
+      'A private page to see when a note was opened, or cancel it'
+    ],
+    tech: ['Java', 'Spring Boot', 'Spring Data JPA', 'PostgreSQL', 'JavaScript', 'Thymeleaf'],
+    image: burnNoteImage,
+    imageAlt: 'Burn Note home page with a message box, a file picker and a short explanation of how it works',
+    github: 'https://github.com/bixal127/BurnNote',
+    live: 'https://burn-note.vercel.app'
+  },
   {
     id: 'khata',
     name: 'Khata',

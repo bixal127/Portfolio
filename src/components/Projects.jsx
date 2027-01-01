@@ -88,7 +88,7 @@ export default function Projects() {
           id="projects-title"
           eyebrow="Projects"
           title="Selected work"
-          intro="Three full-stack Java applications, live on Vercel."
+          intro="Four full-stack Java applications, live on Vercel."
         />
         <div className="space-y-8 lg:space-y-10">
           {projects.map((project, i) => (
