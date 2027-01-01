@@ -1,5 +1,4 @@
 import { HiArrowRight, HiDownload } from 'react-icons/hi'
-import profilePhoto from '../assets/profile-photo.webp'
 import { profile, projects, socials } from '../data/profile'
 import { resumeUrl } from '../lib/resume'
 import SocialIcon from './SocialIcon'
@@ -70,8 +69,8 @@ export default function Hero() {
           <div className="absolute -inset-3 -z-10 rotate-3 rounded-[2.25rem] border border-line bg-surface/60" aria-hidden="true" />
           <div className="overflow-hidden rounded-[2rem] border border-line bg-surface shadow-lift">
             <img
-              src={profilePhoto}
-              alt={`Portrait of ${profile.name}`}
+              src={profile.photo}
+              alt={`${profile.name}, ${profile.role.toLowerCase()} from ${profile.location}`}
               width="720"
               height="720"
               className="aspect-square w-full object-cover object-[50%_30%]"

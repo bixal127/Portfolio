@@ -6,9 +6,10 @@
     <title>Bishal Lamichhane — Aspiring Full Stack Developer</title>
     <meta
       name="description"
-      content="Portfolio of Bishal Lamichhane, a BCA student at Nepathya College (Tribhuvan University) building web applications with Java, Spring Boot and React."
+      content="Bishal Lamichhane is a BCA student and aspiring full stack developer from Nepal, building web applications with Java, Spring Boot and React."
     />
     <meta name="author" content="Bishal Lamichhane" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="theme-color" content="#F6F5F1" />
     <link rel="canonical" href="https://www.bishallamichhane.name.np/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -24,6 +25,8 @@
     <meta property="og:image" content="https://www.bishallamichhane.name.np/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Bishal Lamichhane, aspiring full stack developer" />
+    <meta property="og:site_name" content="Bishal Lamichhane" />
     <meta name="twitter:card" content="summary_large_image" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -36,26 +39,83 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Bishal Lamichhane",
-        "url": "https://www.bishallamichhane.name.np/",
-        "jobTitle": "Aspiring Full Stack Developer",
-        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Nepathya College" },
-        "sameAs": [
-          "https://github.com/bixal127",
-          "https://www.linkedin.com/in/bishal-lamichhane-4b3730333/",
-          "https://www.instagram.com/tlg_bishal/",
-          "https://www.facebook.com/bishalamichhane1"
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://www.bishallamichhane.name.np/#website",
+            "url": "https://www.bishallamichhane.name.np/",
+            "name": "Bishal Lamichhane",
+            "inLanguage": "en",
+            "publisher": {
+              "@id": "https://www.bishallamichhane.name.np/#person"
+            }
+          },
+          {
+            "@type": "ProfilePage",
+            "@id": "https://www.bishallamichhane.name.np/#page",
+            "url": "https://www.bishallamichhane.name.np/",
+            "name": "Bishal Lamichhane — Aspiring Full Stack Developer",
+            "isPartOf": {
+              "@id": "https://www.bishallamichhane.name.np/#website"
+            },
+            "primaryImageOfPage": {
+              "@id": "https://www.bishallamichhane.name.np/#photo"
+            },
+            "mainEntity": {
+              "@id": "https://www.bishallamichhane.name.np/#person"
+            }
+          },
+          {
+            "@type": "ImageObject",
+            "@id": "https://www.bishallamichhane.name.np/#photo",
+            "url": "https://www.bishallamichhane.name.np/bishal-lamichhane.webp",
+            "contentUrl": "https://www.bishallamichhane.name.np/bishal-lamichhane.webp",
+            "width": 720,
+            "height": 720,
+            "caption": "Bishal Lamichhane"
+          },
+          {
+            "@type": "Person",
+            "@id": "https://www.bishallamichhane.name.np/#person",
+            "name": "Bishal Lamichhane",
+            "givenName": "Bishal",
+            "familyName": "Lamichhane",
+            "alternateName": "bixal127",
+            "url": "https://www.bishallamichhane.name.np/",
+            "image": {
+              "@id": "https://www.bishallamichhane.name.np/#photo"
+            },
+            "jobTitle": "Aspiring Full Stack Developer",
+            "description": "BCA student from Nepal building web applications with Java, Spring Boot and React.",
+            "homeLocation": {
+              "@type": "Country",
+              "name": "Nepal"
+            },
+            "affiliation": {
+              "@type": "CollegeOrUniversity",
+              "name": "Nepathya College"
+            },
+            "knowsAbout": [
+              "Java",
+              "Spring Boot",
+              "React",
+              "Web development"
+            ],
+            "sameAs": [
+              "https://github.com/bixal127",
+              "https://www.linkedin.com/in/bishal-lamichhane-4b3730333/",
+              "https://www.instagram.com/tlg_bishal/",
+              "https://www.facebook.com/bishalamichhane1"
+            ]
+          }
         ]
       }
     </script>
   </head>
   <body>
     <noscript>
-      <p style="padding: 2rem; font-family: system-ui, sans-serif">
-        This portfolio needs JavaScript. You can find my work at
-        <a href="https://github.com/bixal127">github.com/bixal127</a>.
-      </p>
+      <!-- Without JavaScript nothing fades in, so show everything at once -->
+      <style>.reveal { opacity: 1 !important; transform: none !important; }</style>
     </noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>

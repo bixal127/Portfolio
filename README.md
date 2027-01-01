@@ -12,13 +12,14 @@ Live at **https://www.bishallamichhane.name.np**.
 
 ## Project Structure
 ```
-public/            Static files copied as-is (CNAME, favicon, 404 page, social preview image)
+public/            Static files copied as-is (profile photo, CNAME, favicon, 404 page, social preview image)
 src/
-├── assets/        Profile photo and project screenshots (WebP)
+├── assets/        Project screenshots (WebP)
 ├── components/    Header, Hero, About, Skills, Projects, Journey, Contact, Footer + small helpers
 ├── data/          profile.js: all site text, links and projects in one place
 ├── lib/           resume.js: shows a "Download resume" button only when src/assets/resume.pdf exists
 ├── App.jsx        Page layout
+├── entry-server.jsx  Used by scripts/prerender.js to write the page into index.html for search engines
 └── index.css      Design tokens (colours) and shared component styles
 ```
 

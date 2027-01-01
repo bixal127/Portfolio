@@ -38,7 +38,7 @@ export default function About() {
           <SectionHeading id="about-title" eyebrow="About me" title="I build things that work end to end." />
           <Reveal className="space-y-5 text-base leading-relaxed text-body sm:text-lg" delay={80}>
             <p>
-              I like seeing a project through from the database to the screen: designing the data, writing the business
+              I&apos;m {profile.name}, a developer from {profile.location}. I like seeing a project through from the database to the screen: designing the data, writing the business
               logic in Java and Spring Boot, securing it, and building an interface that is pleasant to use.
             </p>
           </Reveal>

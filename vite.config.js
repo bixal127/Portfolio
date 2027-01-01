@@ -7,6 +7,8 @@ export default defineConfig({
   resolve: {
     extensions: ['.js', '.jsx'],
   },
+  // Needed by the prerender step: Node cannot load react-icons by itself
+  ssr: { noExternal: ['react-icons'] },
   build: {
     outDir: 'dist',
     assetsDir: 'assets',

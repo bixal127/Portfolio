@@ -10,6 +10,8 @@ export const profile = {
   firstName: 'Bishal',
   role: 'Aspiring Full Stack Developer',
   location: 'Nepal',
+  // In public/, so the address never changes and has the name in it. Both help in image search.
+  photo: '/bishal-lamichhane.webp',
   education: {
     degree: 'Bachelor of Computer Applications (BCA)',
     school: 'Nepathya College',
